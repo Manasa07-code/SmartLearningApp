@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard - Smart Learning App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>📊 Parent Dashboard</h1>
+            <p>Monitor your child's learning activity</p>
+            <div class="header-buttons">
+                <button class="btn btn-secondary" onclick="window.location.href='parent-settings.html'">⚙️ Settings</button>
+                <button class="btn btn-secondary" onclick="exitDashboard()">← Back to App</button>
+            </div>
+        </div>
+
+        <!-- Child Info Card -->
+        <div class="dashboard-card">
+            <h2>👶 Child Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Name:</span>
+                    <span class="info-value" id="childNameDisplay">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Age:</span>
+                    <span class="info-value" id="childAgeDisplay">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Language:</span>
+                    <span class="info-value" id="childLanguageDisplay">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Avatar:</span>
+                    <span class="info-value" id="childAvatarDisplay" style="font-size: 32px;">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen Time Stats -->
+        <div class="dashboard-card">
+            <h2>⏱ Screen Time Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-label">Today</div>
+                    <div class="stat-value" id="todayTime">0 min</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-label">Daily Limit</div>
+                    <div class="stat-value" id="dailyLimit">60 min</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-label">This Week</div>
+                    <div class="stat-value" id="weekTime">0 min</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-label">Average/Day</div>
+                    <div class="stat-value" id="avgTime">0 min</div>
+                </div>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-label">
+                    <span>Today's Progress</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Watch History -->
+        <div class="dashboard-card">
+            <h2>🎬 Watch History</h2>
+            <div class="history-filter">
+                <button class="filter-btn active" onclick="filterHistory('all')">All</button>
+                <button class="filter-btn" onclick="filterHistory('today')">Today</button>
+                <button class="filter-btn" onclick="filterHistory('week')">This Week</button>
+            </div>
+            
+            <div id="watchHistoryList" class="history-list">
+                <div class="empty-state">
+                    <p>📺 No videos watched yet</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="dashboard-card">
+            <h2>📚 Category Breakdown</h2>
+            <div class="category-stats">
+                <div class="category-stat-item">
+                    <div class="category-stat-header">
+                        <span>🎭 Moral Stories</span>
+                        <span id="moralCount">0 videos</span>
+                    </div>
+                    <div class="category-bar">
+                        <div class="category-bar-fill" id="moralBar" style="width: 0%; background: #ff6b6b;"></div>
+                    </div>
+                </div>
+                
+                <div class="category-stat-item">
+                    <div class="category-stat-header">
+                        <span>🏹 Ramayana Stories</span>
+                        <span id="ramayanaCount">0 videos</span>
+                    </div>
+                    <div class="category-bar">
+                        <div class="category-bar-fill" id="ramayanaBar" style="width: 0%; background: #4ecdc4;"></div>
+                    </div>
+                </div>
+                
+                <div class="category-stat-item">
+                    <div class="category-stat-header">
+                        <span>⚔️ Mahabharata Stories</span>
+                        <span id="mahabharataCount">0 videos</span>
+                    </div>
+                    <div class="category-bar">
+                        <div class="category-bar-fill" id="mahabharataBar" style="width: 0%; background: #95e1d3;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Activity Chart -->
+        <div class="dashboard-card">
+            <h2>📅 Weekly Activity</h2>
+            <div class="weekly-chart">
+                <div class="chart-bar" data-day="Mon">
+                    <div class="bar-fill" id="monBar" style="height: 0%"></div>
+                    <span class="bar-label">Mon</span>
+                    <span class="bar-value" id="monValue">0</span>
+                </div>
+                <div class="chart-bar" data-day="Tue">
+                    <div class="bar-fill" id="tueBar" style="height: 0%"></div>
+                    <span class="bar-label">Tue</span>
+                    <span class="bar-value" id="tueValue">0</span>
+                </div>
+                <div class="chart-bar" data-day="Wed">
+                    <div class="bar-fill" id="wedBar" style="height: 0%"></div>
+                    <span class="bar-label">Wed</span>
+                    <span class="bar-value" id="wedValue">0</span>
+                </div>
+                <div class="chart-bar" data-day="Thu">
+                    <div class="bar-fill" id="thuBar" style="height: 0%"></div>
+                    <span class="bar-label">Thu</span>
+                    <span class="bar-value" id="thuValue">0</span>
+                </div>
+                <div class="chart-bar" data-day="Fri">
+                    <div class="bar-fill" id="friBar" style="height: 0%"></div>
+                    <span class="bar-label">Fri</span>
+                    <span class="bar-value" id="friValue">0</span>
+                </div>
+                <div class="chart-bar" data-day="Sat">
+                    <div class="bar-fill" id="satBar" style="height: 0%"></div>
+                    <span class="bar-label">Sat</span>
+                    <span class="bar-value" id="satValue">0</span>
+                </div>
+                <div class="chart-bar" data-day="Sun">
+                    <div class="bar-fill" id="sunBar" style="height: 0%"></div>
+                    <span class="bar-label">Sun</span>
+                    <span class="bar-value" id="sunValue">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="parent-dashboard.js"></script>
+</body>
+</html>

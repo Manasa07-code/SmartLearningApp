@@ -1,0 +1,20 @@
+{
+  "name": "smartlearningapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "categories.js",
+  "scripts": {
+  "build": "echo 'No build step needed'",
+  "sync": "npx cap sync",
+  "open:android": "npx cap open android",
+  "build:android": "npx cap copy && npx cap sync"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/cli": "^8.3.0",
+    "@capacitor/core": "^8.3.0"
+  }
+}

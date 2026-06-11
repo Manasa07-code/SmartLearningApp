@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Settings - Smart Learning App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>⚙️ Setup Your Account</h1>
+                <p>Configure child profile and app settings</p>
+            </div>
+
+            <div class="info-box" style="margin-bottom: 20px;">
+                <p><strong>⚠️ Important:</strong> Please complete these settings before your child can use the app.</p>
+            </div>
+
+            <form id="settingsSetupForm">
+                <!-- Child Details -->
+                <h3 style="color: #667eea; margin: 20px 0 15px 0;">Child Information</h3>
+                
+                <div class="form-group">
+                    <label for="childName">Child's Name *</label>
+                    <input type="text" id="childName" name="childName" placeholder="Enter child's name" required>
+                    <span class="error-text" id="childNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Child's Age *</label>
+                    <input type="number" id="age" name="age" placeholder="2-12 years" min="2" max="12" required>
+                    <span class="error-text" id="ageError"></span>
+                </div>
+
+                <!--<div class="form-group">
+                    <label for="language">Preferred Language *</label>
+                    <select id="language" name="language" required>
+                        <option value="">Select a language</option>
+                        <option value="english">English</option>
+                        <option value="hindi">Hindi (हिंदी)</option>
+                        <option value="telugu">Telugu (తెలుగు)</option>
+                    </select>
+                    <span class="error-text" id="languageError"></span>
+                </div>-->
+
+                <div class="form-group">
+                    <label>Choose an Avatar *</label>
+                    <div class="avatar-grid">
+                        <div class="avatar-option" data-avatar="🦁">🦁</div>
+                        <div class="avatar-option" data-avatar="🐯">🐯</div>
+                        <div class="avatar-option" data-avatar="🐻">🐻</div>
+                        <div class="avatar-option" data-avatar="🐼">🐼</div>
+                        <div class="avatar-option" data-avatar="🐨">🐨</div>
+                        <div class="avatar-option" data-avatar="🐸">🐸</div>
+                        <div class="avatar-option" data-avatar="🦊">🦊</div>
+                        <div class="avatar-option" data-avatar="🐰">🐰</div>
+                    </div>
+                    <input type="hidden" id="selectedAvatar" name="avatar" required>
+                    <span class="error-text" id="avatarError"></span>
+                </div>
+
+                <!-- App Settings -->
+                <h3 style="color: #667eea; margin: 30px 0 15px 0;">App Settings</h3>
+                
+                <div class="form-group">
+                    <label for="timeLimit">Daily Screen Time Limit (minutes) *</label>
+                    <input type="number" id="timeLimit" name="timeLimit" placeholder="Enter time in minutes" min="10" max="180" value="60" required>
+                    <span class="error-text" id="timeLimitError"></span>
+                    
+                    <div class="time-suggestions">
+                        <button type="button" class="time-btn" onclick="setTimeLimit(30)">30 min</button>
+                        <button type="button" class="time-btn" onclick="setTimeLimit(60)">1 hour</button>
+                        <button type="button" class="time-btn" onclick="setTimeLimit(90)">1.5 hours</button>
+                        <button type="button" class="time-btn" onclick="setTimeLimit(120)">2 hours</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Allowed Video Categories *</label>
+                    <p class="input-hint">Select which types of stories your child can watch</p>
+                    
+                    <div class="category-checkboxes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="allowMoralStories" checked>
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                <strong>🎭 Moral Stories</strong>
+                                <small>Life lessons and values</small>
+                            </span>
+                        </label>
+                        
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="allowRamayana" checked>
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                <strong>🏹 Ramayana Stories</strong>
+                                <small>Epic tales of Lord Rama</small>
+                            </span>
+                        </label>
+                        
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="allowMahabharata" checked>
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                <strong>⚔️ Mahabharata Stories</strong>
+                                <small>Great epic adventures</small>
+                            </span>
+                        </label>
+                    </div>
+                    <span class="error-text" id="categoryError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Allowed Days *</label>
+                    <p class="input-hint">Select which days your child can use the app</p>
+                    
+                    <div class="days-checkboxes">
+                        <label class="day-checkbox">
+                            <input type="checkbox" id="allowMonday" checked>
+                            <span class="day-custom"></span>
+                            <span>Monday</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" id="allowTuesday" checked>
+                            <span class="day-custom"></span>
+                            <span>Tuesday</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" id="allowWednesday" checked>
+                            <span class="day-custom"></span>
+                            <span>Wednesday</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" id="allowThursday" checked>
+                            <span class="day-custom"></span>
+                            <span>Thursday</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" id="allowFriday" checked>
+                            <span class="day-custom"></span>
+                            <span>Friday</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" id="allowSaturday" checked>
+                            <span class="day-custom"></span>
+                            <span>Saturday</span>
+                        </label>
+                        <label class="day-checkbox">
+                            <input type="checkbox" id="allowSunday" checked>
+                            <span class="day-custom"></span>
+                            <span>Sunday</span>
+                        </label>
+                    </div>
+                    <span class="error-text" id="daysError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Complete Setup</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="parent-settings-setup.js"></script>
+</body>
+</html>

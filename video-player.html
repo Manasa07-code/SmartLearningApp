@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player - Smart Learning App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="player-container">
+        <div class="screen-time-indicator">
+            <span>⏱ Today: <span id="screenTime">0</span> / <span id="screenLimit">60</span> minutes</span>
+            <button class="logout-btn" onclick="logout()" style="margin-left: 20px;">🚪 Logout</button>
+        </div>
+
+        <div id="videoSection" class="video-player">
+            <div class="video-screen">
+                <!-- YouTube Player -->
+<div id="youtubePlayer" style="display: none; width: 100%; height: 100%;">
+    <iframe id="youtubeFrame" width="100%" height="100%" src="" 
+            frameborder="0" allow="accelerometer; autoplay; clipboard-write; 
+            encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+    </iframe>
+</div>
+    
+    <!-- MP4 Video Player -->
+    <div id="mp4Player" style="display: none; width: 100%; height: 100%;">
+        <video id="mp4Video" width="100%" height="100%" controls>
+            <source id="mp4Source" src="" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <!-- Placeholder (for demo) -->
+    <div id="videoPlaceholder" class="video-placeholder">
+        🎬 Playing: Video Title
+    </div>
+</div>
+            <div class="player-controls">
+                <!--<button class="control-btn" id="pauseBtn" onclick="togglePause()">⏸ Pause</button>-->
+                <button class="control-btn" onclick="skipToNext()">⏭ Next</button>
+                <button class="control-btn" id="autoplayBtn" onclick="toggleAutoplay()">
+                    <span id="autoplayIcon">🔄</span> Autoplay: <span id="autoplayStatus">ON</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="moralSection" class="moral-screen" style="display: none;">
+            <div class="moral-content">
+                <div class="moral-icon">💡</div>
+                <h2>Lesson Learned</h2>
+                <p class="moral-message" id="moralMessage">Moral message here</p>
+                <button class="btn btn-primary" onclick="nextVideo()">Continue Learning</button>
+                <button class="btn btn-secondary" onclick="backToList()">Back to List</button>
+            </div>
+        </div>
+
+        <!-- Time Limit Modal -->
+        <div id="timeLimitModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <div id="modalStep1">
+                    <div class="modal-icon">⏰</div>
+                    <h2>Screen Time Limit Reached!</h2>
+                    <p class="modal-message">
+                        You've watched videos for <strong><span id="modalCurrentTime">0</span> minutes</strong> today.<br>
+                        Your daily limit is <strong><span id="modalLimitTime">60</span> minutes</strong>.
+                    </p>
+                    <div class="modal-info">
+                        <p>📱 A notification has been sent to your parent's phone.</p>
+                        <p>Please ask your parent to approve more viewing time.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="showApprovalStep()">Request More Time</button>
+                    <button class="btn btn-secondary" onclick="endSession()">End Session</button>
+                </div>
+
+                <div id="modalStep2" style="display: none;">
+                    <div class="modal-icon">👨‍👩‍👧</div>
+                    <h2>Parent Approval Required</h2>
+                    <p class="modal-message">
+                        Parent: <strong id="parentName">Parent</strong><br>
+                        Phone: <strong id="parentPhoneModal">Not provided</strong>
+                    </p>
+                    
+                    <div class="approval-section">
+                        <p class="approval-text">How much additional time would you like to approve?</p>
+                        
+                        <div class="time-options">
+                            <button class="time-option" onclick="selectAdditionalTime(15)">+15 min</button>
+                            <button class="time-option selected" onclick="selectAdditionalTime(30)">+30 min</button>
+                            <button class="time-option" onclick="selectAdditionalTime(60)">+1 hour</button>
+                        </div>
+
+                        <div class="approval-buttons">
+                            <button class="btn btn-success" onclick="approveTime()">✓ Approve <span id="selectedTime">30</span> Minutes</button>
+                            <button class="btn btn-danger" onclick="endSession()">✗ Deny & End Session</button>
+                        </div>
+                    </div>
+
+                    <div class="warning-note">
+                        <p>⚠️ <strong>Note:</strong> Excessive screen time may affect your child's health. 
+                        Consider taking breaks and outdoor activities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="video-player.js"></script>
+</body>
+</html>
